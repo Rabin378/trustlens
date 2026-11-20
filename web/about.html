@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About - TrustLens</title>
+<meta name="description" content="How TrustLens works, its technology and its limitations.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="about">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container" style="max-width:900px">
+  <div class="page-head"><h1>About TrustLens</h1>
+    <p>A complete data science project in C++: raw CSV files go in, a website with explainable fake-news and phishing detection comes out.</p></div>
+
+  <section id="how" class="stack">
+    <h2>How it works</h2>
+    <div class="pipeline">
+      <div class="pipe"><b>Collect &amp; clean</b><span>Read CSV files, remove duplicates, blanks and bad labels.</span></div>
+      <div class="pipe"><b>Explore</b><span>Class balance, statistics and correlations (EDA).</span></div>
+      <div class="pipe"><b>Store in SQL</b><span>Five relational tables with keys, constraints and indexes.</span></div>
+      <div class="pipe"><b>Engineer features</b><span>TF-IDF for text, 21 red-flag numbers for URLs.</span></div>
+      <div class="pipe"><b>Train models</b><span>Naive Bayes, logistic regression, decision tree, random forest, all written from scratch.</span></div>
+      <div class="pipe"><b>Evaluate</b><span>Train/test split, cross-validation, ROC, confusion matrices.</span></div>
+      <div class="pipe"><b>Serve</b><span>A C++ web server exposes a JSON API.</span></div>
+      <div class="pipe"><b>Explain</b><span>This website shows verdicts and the reasons behind them.</span></div>
+    </div>
+  </section>
+
+  <section class="stack" style="margin-top:44px">
+    <h2>What is under the hood</h2>
+    <div class="table-wrap"><table class="table"><thead><tr><th>Layer</th><th>Technology</th><th>Files</th></tr></thead><tbody>
+      <tr><td>Frontend</td><td>HTML, CSS, vanilla JavaScript, SVG charts (no frameworks, no CDN)</td><td class="mono">web/</td></tr>
+      <tr><td>Backend</td><td>C++17 HTTP server on POSIX sockets, JSON API</td><td class="mono">src/server.cpp, include/http.hpp</td></tr>
+      <tr><td>Database</td><td>SQLite, parameterised queries</td><td class="mono">sql/schema.sql</td></tr>
+      <tr><td>Machine learning</td><td>From-scratch C++ implementations</td><td class="mono">include/models.hpp</td></tr>
+      <tr><td>Data pipeline</td><td>CSV parser, cleaning, EDA, evaluation</td><td class="mono">src/main.cpp</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section id="limits" class="stack" style="margin-top:44px">
+    <h2>Honest limitations</h2>
+    <div class="notice warn"><span id="ab1"></span><span><b>The demo data is synthetic.</b> It was generated from templates so the project runs out of the box. Scores on real-world data will be lower. Replace it with real datasets (see below).</span></div>
+    <ul>
+      <li><b>The news model reads style, not truth.</b> It cannot fact-check. A calm, well-written lie can fool it.</li>
+      <li><b>The link scanner only reads the address.</b> It never loads the page, so it cannot see what is actually on it.</li>
+      <li><b>Attackers adapt.</b> Phishing tricks change quickly, so models need regular retraining.</li>
+      <li><b>Errors have a cost.</b> A false alarm annoys people; a missed attack can cost them money. The threshold is a human decision.</li>
+    </ul>
+  </section>
+
+  <section id="data" class="stack" style="margin-top:44px">
+    <h2>Use your own data</h2>
+    <ol>
+      <li>Put your files in <code>data/news.csv</code> and <code>data/urls.csv</code> (columns are described in the README).</li>
+      <li>Run <code>make run</code> to clean, analyse, train and rebuild the database.</li>
+      <li>Restart <code>make serve</code>. Every page updates automatically.</li>
+    </ol>
+  </section>
+
+  <section id="faq" style="margin-top:44px">
+    <h2>FAQ</h2>
+    <details><summary>Do you visit the links I paste?</summary><p class="muted">No. Only the text of the address is analysed.</p></details>
+    <details><summary>Is my input stored?</summary><p class="muted">No. Pasted links and articles are analysed in memory and are never stored. The server keeps only an anonymous count of scans (verdict and score, no text) so the dashboard can show totals. Nothing is sent anywhere else.</p></details>
+    <details><summary>Can I trust a "safe" verdict?</summary><p class="muted">Treat it as one signal, not a guarantee. Look-alike pages on clean-looking addresses exist.</p></details>
+    <details><summary>Why not use Python?</summary><p class="muted">The challenge was to build every layer in C++, which also makes each algorithm easy to inspect line by line.</p></details>
+  </section>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/about.js"></script>
+</body>
+</html>

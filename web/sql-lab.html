@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQL Lab - TrustLens</title>
+<meta name="description" content="Run the project's SQL analysis queries live.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="sql">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container">
+  <div class="page-head"><h1>SQL Lab</h1>
+    <p>The same analysis queries used in the project, running live against the SQLite database. They include grouping, joins, a window function and a CTE. Queries are fixed and read-only.</p></div>
+  <div class="lab-layout">
+    <div class="card" style="padding:16px"><h3 style="padding:4px 8px">Queries</h3><div class="query-list" id="qlist" role="list"></div></div>
+    <div class="stack">
+      <div class="card">
+        <div class="card-head"><h3 id="q-title">Loading...</h3><span class="spacer"></span><button class="btn btn-ghost" id="copy-sql" type="button">Copy SQL</button></div>
+        <pre class="code" id="q-code"></pre>
+      </div>
+      <div class="card">
+        <div class="card-head"><h3>Result</h3><span class="muted small" id="q-count"></span></div>
+        <div class="table-wrap"><table class="table"><thead id="r-head"></thead><tbody id="r-body"></tbody></table></div>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/sqllab.js"></script>
+</body>
+</html>

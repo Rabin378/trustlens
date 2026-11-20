@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data explorer - TrustLens</title>
+<meta name="description" content="Search and filter the news and URL datasets stored in SQL.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="explorer">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container">
+  <div class="page-head"><h1>Data explorer</h1>
+    <p>Browse the cleaned dataset stored in SQL. Search, filter, and click any row to see the details and what the models predicted for it.</p></div>
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="Dataset">
+      <button class="tab" role="tab" data-tab="news" aria-selected="true"><span id="eic-news"></span>Articles</button>
+      <button class="tab" role="tab" data-tab="urls" aria-selected="false"><span id="eic-urls"></span>Web addresses</button>
+    </div>
+    <div class="toolbar">
+      <label class="sr-only" for="q">Search</label>
+      <input class="input" id="q" type="search" placeholder="Search..." autocomplete="off">
+      <label class="sr-only" for="f-label">Label</label>
+      <select class="select" id="f-label"><option value="">All labels</option></select>
+      <label class="sr-only" for="f-extra">Filter</label>
+      <select class="select" id="f-extra"><option value="">All</option></select>
+    </div>
+    <div class="table-wrap"><table class="table"><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="pager"><span class="muted small" id="pager-info"></span>
+      <div class="row"><button class="btn btn-ghost" id="prev">&larr; Previous</button><button class="btn btn-ghost" id="next">Next &rarr;</button></div></div>
+  </div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/explorer.js"></script>
+</body>
+</html>

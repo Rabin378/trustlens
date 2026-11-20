@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrustLens - Spot fake news and phishing links</title>
+<meta name="description" content="Check suspicious links and news articles with explainable machine learning.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="home">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<section class="hx-hero">
+  <div class="container hx-grid">
+    <div>
+      <span class="eyebrow">Fact-check desk &middot; built in C++17</span>
+      <h1 class="hx-title" aria-label="Is that link a trap? Is that story a lie?">
+        <span class="hx-w" style="--i:0" aria-hidden="true">Is</span> <span class="hx-w" style="--i:1" aria-hidden="true">that</span>
+        <span class="hx-w" style="--i:2" aria-hidden="true">link</span> <span class="hx-w" style="--i:3" aria-hidden="true">a</span>
+        <span class="hx-w hot" style="--i:4" aria-hidden="true">trap?</span> <span class="hx-w" style="--i:5" aria-hidden="true">Is</span>
+        <span class="hx-w" style="--i:6" aria-hidden="true">that</span> <span class="hx-w" style="--i:7" aria-hidden="true">story</span>
+        <span class="hx-w hot" style="--i:8" aria-hidden="true">a lie?</span>
+      </h1>
+      <p class="lead">Paste a link or an article. TrustLens runs it through trained machine learning models and tells you what it found, in plain English, and why.</p>
+      <form class="hx-scan" id="hero-form" novalidate>
+        <label class="sr-only" for="hero-url">Link to check</label>
+        <div class="hx-field" id="hero-field">
+          <input id="hero-url" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Paste a suspicious link, e.g. http://paypal-secure-login.xyz/verify">
+          <i class="hx-beam" aria-hidden="true"></i>
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit">Scan link</button>
+      </form>
+      <p class="small muted" style="margin-top:14px">Or <a href="/scanner?tab=news">check a news article &rarr;</a> &nbsp;&bull;&nbsp; We never open the link. We only analyse its address.</p>
+    </div>
+    <aside class="hx-case" id="hx-case" aria-hidden="true">
+      <div class="hx-case-top"><span>Case file</span><span>Example result</span></div>
+      <div class="hx-gauge">
+        <svg viewBox="0 0 200 110"><path class="hx-track" d="M20 100 A80 80 0 0 1 180 100"/><path class="hx-arc" d="M20 100 A80 80 0 0 1 180 100"/></svg>
+        <div class="hx-gval"><b id="hx-gval-n">0</b><span>% risk</span></div>
+      </div>
+      <h3 class="hx-verdict">Likely phishing</h3>
+      <ul class="hx-flags">
+        <li style="--d:0"><span id="hx-i1"></span>Mentions a famous brand but is not on that brand's real domain</li>
+        <li style="--d:1"><span id="hx-i2"></span>Ends with a top-level domain often abused by scammers</li>
+        <li style="--d:2"><span id="hx-i3"></span>Does not use HTTPS</li>
+      </ul>
+      <div class="hx-stamp">PHISHING</div>
+    </aside>
+  </div>
+</section>
+
+<section class="container">
+  <div class="stats-strip" id="stats">
+    <div class="stat"><div class="num" id="st-articles">&ndash;</div><div class="cap">news articles studied</div></div>
+    <div class="stat"><div class="num" id="st-urls">&ndash;</div><div class="cap">web addresses studied</div></div>
+    <div class="stat"><div class="num" id="st-phish">&ndash;</div><div class="cap">phishing detection accuracy*</div></div>
+    <div class="stat"><div class="num" id="st-news">&ndash;</div><div class="cap">fake-news detection accuracy*</div></div>
+  </div>
+  <p class="small muted center" style="margin-top:10px">*Measured on held-out test data the models never saw during training.</p>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin:0 auto 38px">
+      <h2>Two detectors, one clear answer</h2>
+      <p class="muted">Each tool looks at the signals that real analysts use, then explains its reasoning so you can judge for yourself.</p>
+    </div>
+    <div class="grid cols-2">
+      <div class="card">
+        <div class="feature-icon red" id="ic-link"></div>
+        <h3>Phishing link scanner</h3>
+        <p class="muted">Checks 21 warning signs hidden in a web address: look-alike brand names, raw IP addresses, shady endings, urgent keywords and more.</p>
+        <ul class="checklist"><li>Risk score from two models</li><li>Plain-English list of red flags</li><li>Full address breakdown</li></ul>
+        <a class="btn btn-primary" href="/scanner">Scan a link</a>
+      </div>
+      <div class="card">
+        <div class="feature-icon teal" id="ic-news"></div>
+        <h3>Fake-news checker</h3>
+        <p class="muted">Reads the writing itself: sensational wording, shouting, conspiracy phrases. Shows which words pushed the verdict either way.</p>
+        <ul class="checklist"><li>Probability the article is fake</li><li>Words and style that influenced it</li><li>Honest confidence rating</li></ul>
+        <a class="btn btn-primary" href="/scanner?tab=news">Check an article</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background:var(--surface);border-block:1px solid var(--border)">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin:0 auto 38px"><h2>How it works</h2><p class="muted">Three steps, a few milliseconds.</p></div>
+    <div class="steps">
+      <div class="step"><h3>Paste</h3><p class="muted">Drop in a link or the text of an article. Nothing is opened or downloaded.</p></div>
+      <div class="step"><h3>Analyse</h3><p class="muted">The C++ server turns it into numbers (word weights or URL features) and runs trained models.</p></div>
+      <div class="step"><h3>Understand</h3><p class="muted">You get a verdict, a risk score and the reasons behind it, not a black box.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <div class="center" style="max-width:640px;margin:0 auto 38px"><h2>Built to be understood</h2><p class="muted">A full data science project, from raw CSV files to a working website.</p></div>
+    <div class="grid cols-3">
+      <div class="card flat"><div class="feature-icon" id="ic1"></div><h3>Explainable</h3><p class="muted">Every verdict shows its evidence: the exact red flags or the words that tipped the scale.</p></div>
+      <div class="card flat"><div class="feature-icon green" id="ic2"></div><h3>Private by design</h3><p class="muted">Links are never visited and pasted text is never stored. Scans are analysed in memory.</p></div>
+      <div class="card flat"><div class="feature-icon teal" id="ic3"></div><h3>SQL-backed</h3><p class="muted">Data, predictions and anonymous scan counts live in a relational database you can query in the SQL Lab.</p></div>
+      <div class="card flat"><div class="feature-icon" id="ic4"></div><h3>Transparent models</h3><p class="muted">See accuracy, precision, recall, confusion matrices and ROC curves for every model.</p></div>
+      <div class="card flat"><div class="feature-icon red" id="ic5"></div><h3>Fast</h3><p class="muted">A native C++ backend answers in a few milliseconds, with no external ML libraries.</p></div>
+      <div class="card flat"><div class="feature-icon green" id="ic6"></div><h3>Honest about limits</h3><p class="muted">The news model judges writing style, not facts. We say so and show a confidence level.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="container" style="margin-bottom:20px">
+  <div class="cta-band">
+    <h2>Got a link you don't trust?</h2>
+    <p style="opacity:.9">It takes five seconds to check.</p>
+    <a class="btn btn-lg" href="/scanner">Open the scanner</a>
+  </div>
+</section>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/home.js"></script>
+</body>
+</html>

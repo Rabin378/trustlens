@@ -1,0 +1,16 @@
+.git
+.github
+__MACOSX
+.DS_Store
+build
+*.o
+trustlens
+trustlens_server
+generate_data
+db/*
+!db/.gitkeep
+models/*
+!models/.gitkeep
+results/*
+!results/.gitkeep
+docs/screenshots

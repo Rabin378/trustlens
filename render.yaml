@@ -1,0 +1,14 @@
+# Render Blueprint: one click creates the live web service from the Dockerfile.
+# Dashboard -> New -> Blueprint -> pick this repository.
+services:
+  - type: web
+    name: trustlens
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: TRUSTLENS_TRUST_PROXY
+        value: "1"

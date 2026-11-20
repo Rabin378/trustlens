@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Models - TrustLens</title>
+<meta name="description" content="Accuracy, confusion matrices and ROC curves for every trained model.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="models">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container">
+  <div class="page-head"><h1>Model performance</h1>
+    <p>How well do the models really work? All scores come from <b>held-out test data</b> that the models never saw while learning. Click any model to inspect it.</p></div>
+
+  <div class="grid cols-2" id="boards"></div>
+
+  <div class="card" style="margin-top:22px" id="detail">
+    <div class="card-head"><h3 id="d-title">Model details</h3><span id="d-badge"></span></div>
+    <div class="metric-tiles" id="d-tiles"></div>
+    <div class="grid cols-2" style="margin-top:24px">
+      <div><h3>Confusion matrix</h3><p class="small muted">Rows = the truth, columns = what the model said.</p><div id="d-matrix"></div></div>
+      <div><h3>ROC curve</h3><p class="small muted">Closer to the top-left corner is better. The dashed line is random guessing.</p><div id="d-roc"></div></div>
+    </div>
+  </div>
+
+  <div class="grid cols-2" style="margin-top:22px">
+    <div class="card"><div class="card-head"><h3>What matters for phishing?</h3><span class="muted small">random forest importance</span></div><div id="m-importance"></div></div>
+    <div class="card"><div class="card-head"><h3>What matters for fake news?</h3><span class="muted small">logistic regression weights</span></div>
+      <div class="grid cols-2" style="gap:18px"><div><h4 style="color:var(--danger)">Pushes towards fake</h4><div id="m-fake"></div></div>
+      <div><h4 style="color:var(--ok)">Pushes towards real</h4><div id="m-real"></div></div></div></div>
+  </div>
+
+  <h2 style="margin:44px 0 16px">How to read these numbers</h2>
+  <details><summary>Accuracy</summary><p class="muted">Out of all items, how many did the model get right? Easy to understand, but it can hide problems when one class is rarer than the other.</p></details>
+  <details><summary>Precision</summary><p class="muted">When the model says “phishing” (or “fake”), how often is it right? Low precision means many false alarms.</p></details>
+  <details><summary>Recall</summary><p class="muted">Out of all the real phishing sites (or fake articles), how many did the model catch? Low recall means dangerous items slip through.</p></details>
+  <details><summary>F1 score</summary><p class="muted">One number that balances precision and recall. It is high only when both are high.</p></details>
+  <details><summary>AUC (area under the ROC curve)</summary><p class="muted">The chance that the model gives a higher risk score to a random bad item than to a random good one. 0.5 is a coin flip, 1.0 is perfect.</p></details>
+  <details><summary>Cross-validation (CV F1)</summary><p class="muted">The data is split five ways and the model is trained and tested five times. A small ± means the result is stable and not just luck.</p></details>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/models.js"></script>
+</body>
+</html>

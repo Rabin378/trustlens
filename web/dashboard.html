@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - TrustLens</title>
+<meta name="description" content="Live charts about the fake news and phishing datasets.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="dashboard">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container">
+  <div class="page-head"><h1>Dashboard</h1>
+    <p>What is inside the data, and what patterns separate fake from real, and phishing from legitimate. Every number here is computed live with SQL queries.</p></div>
+
+  <div class="grid cols-4" id="kpis">
+    <div class="card kpi"><div class="n" id="k-articles">&ndash;</div><div class="t">News articles</div></div>
+    <div class="card kpi"><div class="n" id="k-urls">&ndash;</div><div class="t">Web addresses</div></div>
+    <div class="card kpi"><div class="n" id="k-fake">&ndash;</div><div class="t">of articles are fake</div></div>
+    <div class="card kpi"><div class="n" id="k-phish">&ndash;</div><div class="t">of addresses are phishing</div></div>
+  </div>
+
+  <h2 style="margin:44px 0 18px">Fake news</h2>
+  <div class="grid cols-2">
+    <div class="card"><div class="card-head"><h3>Class balance</h3></div><div id="c-news-balance"></div>
+      <p class="small muted" style="margin:14px 0 0">A roughly balanced dataset means accuracy is a fair metric, and no resampling is needed.</p></div>
+    <div class="card"><div class="card-head"><h3>Writing style: real vs fake</h3></div><div id="c-style"></div>
+      <p class="small muted" style="margin:0">Fake articles shout more: many more exclamation marks and capital letters.</p></div>
+    <div class="card"><div class="card-head"><h3>Fake share by publisher</h3></div><div id="c-source"></div>
+      <p class="small muted" style="margin:14px 0 0">Publisher is stored for analysis only. The model never sees it, because that would be cheating (data leakage).</p></div>
+    <div class="card"><div class="card-head"><h3>Fake share by subject</h3></div><div id="c-subject"></div>
+      <p class="small muted" style="margin:14px 0 0">Subjects are similar: the model has to rely on writing, not topic.</p></div>
+    <div class="card col-span-2"><div class="card-head"><h3>Articles per year</h3></div><div id="c-year"></div></div>
+  </div>
+
+  <h2 style="margin:44px 0 18px">Phishing</h2>
+  <div class="grid cols-2">
+    <div class="card"><div class="card-head"><h3>Class balance</h3></div><div id="c-url-balance"></div></div>
+    <div class="card"><div class="card-head"><h3>Red flags: legitimate vs phishing</h3></div><div id="c-flags"></div>
+      <p class="small muted" style="margin:0" id="c-flags-note"></p></div>
+    <div class="card col-span-2"><div class="card-head"><h3>Phishing share by top-level domain</h3><span class="muted small">only endings with 25+ addresses</span></div><div id="c-tld"></div></div>
+  </div>
+
+  <h2 style="margin:44px 0 18px">Activity on this website</h2>
+  <div class="card"><div id="c-scans"></div></div>
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/dashboard.js"></script>
+</body>
+</html>

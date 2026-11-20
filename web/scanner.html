@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scanner - TrustLens</title>
+<meta name="description" content="Scan a link for phishing or check a news article for fake-news style.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/css/style.css">
+<script src="/js/theme.js"></script>
+</head>
+<body data-page="scanner">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="site-header"></header>
+<main id="main">
+
+<div class="container">
+  <div class="page-head">
+    <h1>Scanner</h1>
+    <p>Check a suspicious link or a news article. You get a verdict, a score, and the reasons behind it.</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs" role="tablist" aria-label="What do you want to check?">
+      <button class="tab" role="tab" id="tab-url" data-tab="url" aria-selected="true" aria-controls="panel-url"><span id="tic-url"></span>Link</button>
+      <button class="tab" role="tab" id="tab-news" data-tab="news" aria-selected="false" aria-controls="panel-news"><span id="tic-news"></span>Article</button>
+    </div>
+
+    <div id="panel-url" role="tabpanel" aria-labelledby="tab-url">
+      <form id="url-form" class="stack" novalidate>
+        <div class="field">
+          <label for="url-input">Paste a link to check</label>
+          <div class="searchbar">
+            <input id="url-input" class="input" type="text" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com/login">
+            <button class="btn btn-primary" id="url-btn" type="submit">Scan link</button>
+          </div>
+        </div>
+        <div class="chips" id="url-examples"><span class="small muted">Try an example:</span></div>
+        <div class="notice"><span id="n1"></span><span>We <b>never open</b> the link. We only analyse the text of the address, so it is safe to paste anything here.</span></div>
+      </form>
+      <div id="url-result" aria-live="polite"></div>
+    </div>
+
+    <div id="panel-news" role="tabpanel" aria-labelledby="tab-news" class="hidden">
+      <form id="news-form" class="stack" novalidate>
+        <div class="field">
+          <label for="news-input">Paste the headline and text of an article</label>
+          <textarea id="news-input" class="textarea" maxlength="20000" placeholder="Paste at least a few sentences for a reliable result..."></textarea>
+          <div class="counter"><span id="news-count">0</span> / 20,000 characters</div>
+        </div>
+        <div class="row">
+          <button class="btn btn-primary" id="news-btn" type="submit">Check article</button>
+          <button class="btn btn-ghost" id="news-clear" type="button">Clear</button>
+          <span class="spacer"></span>
+          <div class="chips" id="news-examples"><span class="small muted">Try a sample:</span></div>
+        </div>
+        <div class="notice warn"><span id="n2"></span><span>This tool judges <b>writing style</b>, not facts. A calmly written lie can look "real" and a passionate true story can look "fake". Use it as a hint, then verify with trusted sources.</span></div>
+      </form>
+      <div id="news-result" aria-live="polite"></div>
+    </div>
+  </div>
+
+</div>
+</main>
+<footer id="site-footer"></footer>
+<script src="/js/site.js"></script>
+<script src="/js/charts.js"></script>
+<script src="/js/scanner.js"></script>
+</body>
+</html>
