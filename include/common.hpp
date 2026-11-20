@@ -7,7 +7,6 @@
 #include <cctype>
 #include <cmath>
 #include <ctime>
-#include <filesystem>
 #include <fstream>
 #include <iomanip>
 #include <iostream>
@@ -26,7 +25,21 @@
 #include <utility>
 #include <vector>
 
+#if __has_include(<filesystem>)
+#include <filesystem>
+#elif __has_include(<experimental/filesystem>)
+#include <experimental/filesystem>
+#else
+#error "A C++17 filesystem implementation is required"
+#endif
+
 namespace tl {
+
+#if __has_include(<filesystem>)
+namespace fs = std::filesystem;
+#else
+namespace fs = std::experimental::filesystem;
+#endif
 
 inline std::string trim(const std::string& s) {
     size_t a = 0, b = s.size();
@@ -66,7 +79,7 @@ inline std::string now_string() {
 }
 
 inline void ensure_dir(const std::string& path) {
-    std::filesystem::create_directories(path);
+    fs::create_directories(path);
 }
 
 inline std::string html_escape(const std::string& s) {

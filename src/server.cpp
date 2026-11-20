@@ -67,7 +67,7 @@ std::string cell_json(sqlite3_stmt* st, int c) {
 class Db {
 public:
     bool open(const std::string& path) {
-        if (!std::filesystem::exists(path)) return false;
+        if (!fs::exists(path)) return false;
         if (sqlite3_open_v2(path.c_str(), &db_, SQLITE_OPEN_READWRITE | SQLITE_OPEN_FULLMUTEX, nullptr) != SQLITE_OK) return false;
         sqlite3_busy_timeout(db_, 3000);
         exec("CREATE TABLE IF NOT EXISTS scan_history ("
@@ -314,7 +314,7 @@ void h_roc(const Request& req, Response& res) {
     std::string safe = to_lower(model);
     for (auto& c : safe) if (!std::isalnum(static_cast<unsigned char>(c))) c = '_';
     std::string path = "results/roc_" + task + "_" + safe + ".csv";
-    if (!std::filesystem::exists(path)) { res.error(404, "no ROC data for that model"); return; }
+    if (!fs::exists(path)) { res.error(404, "no ROC data for that model"); return; }
     Row h;
     auto rows = read_csv(path, h);
     const size_t max_pts = 150;
@@ -582,7 +582,7 @@ std::string mime_for(const std::string& ext) {
 }
 
 bool load_static(const std::string& rel, Response& res) {
-    namespace fs = std::filesystem;
+
     if (rel.find("..") != std::string::npos || rel.find('\\') != std::string::npos || rel.find('\0') != std::string::npos) return false;
     fs::path p = fs::path(app.web_dir) / rel.substr(1);
     if (fs::is_directory(p)) p /= "index.html";
@@ -646,7 +646,7 @@ int main(int argc, char** argv) {
                   << "\nRun the pipeline first so it can be created:   ./trustlens run\n\n";
         return 1;
     }
-    if (!std::filesystem::exists(app.web_dir + "/index.html")) {
+    if (!fs::exists(app.web_dir + "/index.html")) {
         std::cerr << "Could not find " << app.web_dir << "/index.html - run the server from the project folder.\n";
         return 1;
     }

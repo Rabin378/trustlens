@@ -45,7 +45,8 @@ trustlens_server: src/server.cpp $(HEADERS)
 serve: trustlens_server
 	./trustlens_server
 
-test: trustlens_server
+test: trustlens trustlens_server
+	./trustlens run
 	./scripts/smoke_test.sh
 
 data: generate_data
