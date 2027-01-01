@@ -10,12 +10,12 @@ Raw CSV → SQL → machine learning → REST API → website. No Python, no ML 
 ![C++17](https://img.shields.io/badge/C%2B%2B-17-00599C?logo=cplusplus&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-003B57?logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-ready-2496ED?logo=docker&logoColor=white)
-![CI](https://github.com/YOUR-USERNAME/trustlens/actions/workflows/ci.yml/badge.svg)
+[![CI](https://github.com/Rabin378/trustlens/actions/workflows/ci.yml/badge.svg)](https://github.com/Rabin378/trustlens/actions/workflows/ci.yml)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
-**[Live demo →](https://YOUR-SERVICE.onrender.com)** · [Scanner](https://YOUR-SERVICE.onrender.com/scanner) · [Models](https://YOUR-SERVICE.onrender.com/models) · [SQL Lab](https://YOUR-SERVICE.onrender.com/sql-lab)
+[Run TrustLens locally](#quick-start) · [Explore the REST API](#rest-api)
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/YOUR-USERNAME/trustlens)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Rabin378/trustlens)
 
 </div>
 
@@ -57,7 +57,7 @@ make test     # smoke-test the API
 1. Push this repository to GitHub.
 2. In [Render](https://render.com), choose **New → Blueprint** and select the repository. Render reads `render.yaml` and builds the `Dockerfile`.
 3. When the build finishes, Render gives you a public `https://…onrender.com` link with HTTPS.
-4. Replace `YOUR-SERVICE` and `YOUR-USERNAME` in this README with your own values.
+4. Open the URL from your Render dashboard to try the scanner.
 
 The free plan sleeps after 15 minutes without visitors, so the first page load after a sleep takes about a minute. Any Docker host works too (Railway, Fly.io, a VPS).
 
